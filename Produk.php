@@ -1,0 +1,25 @@
+<?php
+
+declare(strict_types=1);
+
+class Produk
+{
+    public function __construct(
+        private string $nama,
+        private int $harga,
+        private int $stok
+    ) {
+    }
+
+    public function totalNilai(): int
+    {
+        return $this->harga * $this->stok;
+    }
+
+    public function info(): string
+    {
+        return "{$this->nama} | Harga: Rp" . number_format($this->harga, 0, ',', '.')
+            . " | Stok: {$this->stok} | Total Nilai: Rp"
+            . number_format($this->totalNilai(), 0, ',', '.');
+    }
+}
